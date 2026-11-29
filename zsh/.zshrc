@@ -28,3 +28,6 @@ export FZF_DEFAULT_OPTS="--style full \
   --preview 'fzf-preview.sh {}' \
   --bind 'focus:transform-header:file --brief {}'"
 export PATH="$HOME/.local/bin:$PATH"
+
+# OpenCode: skip ~/.claude/skills (Claude Code only skills). ~/.agents/skills still loads.
+export OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1
