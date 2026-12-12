@@ -133,7 +133,7 @@ def select(identifier):
         finally:
             # Read the actual state. Never optimistically display the requested mode.
             subprocess.run(['/usr/bin/shortcuts', 'run', 'SketchyBar Focus'],
-                           check=True, capture_output=True, timeout=30)
+                           check=True, capture_output=True, timeout=focus.SWIFT_RENDER_TIMEOUT + 30)
             focus.main('focus')
             refresh()
 
