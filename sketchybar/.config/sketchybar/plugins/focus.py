@@ -10,6 +10,10 @@ import sys
 import tempfile
 
 
+# Building Swift's module cache can take more than 30 seconds.
+SWIFT_RENDER_TIMEOUT = 120
+
+
 # Exact PNG fingerprints of this setup's five verified Shortcuts glyphs.
 # Unknown or changed glyphs retain their supplied image instead of guessing a mode.
 NATIVE_FOCUS_IMAGES = {
@@ -33,7 +37,7 @@ def render(source, value, key_bytes):
         image = cache_folder() / (key + '.png')
         if not image.exists():
             subprocess.run(['/usr/bin/swift', str(source), value, str(image)], check=True,
-                           capture_output=True, timeout=30)
+                           capture_output=True, timeout=SWIFT_RENDER_TIMEOUT)
         return image
     except (OSError, subprocess.SubprocessError):
         return None
