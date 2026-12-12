@@ -1,4 +1,5 @@
 """Fixture checks. No native service calls or Focus database access."""
+import base64
 import contextlib
 import fcntl
 import hashlib
@@ -83,12 +84,13 @@ class Plugins(unittest.TestCase):
             folder = Path(temporary)
             icon = folder / 'logo.png'
             icon.write_bytes(b'\x89PNG\r\n\x1a\nfixture')
-            with patch.object(focus, 'render_image', return_value=icon):
+            with patch.object(focus, 'render_image', return_value=icon), patch.object(focus, 'render_badge', return_value=None):
                 focus.publish_focus(icon)
-            self.assertEqual(focus.read_focus(), {'state': 'on', 'image': icon})
-            run.assert_called_once_with(['sketchybar', '--trigger', 'focus_changed'], check=True, capture_output=True, timeout=3)
+            self.assertEqual(focus.read_focus()['image'], icon)
+            run.assert_called_with(['sketchybar', '--trigger', 'focus_changed'], check=True, capture_output=True, timeout=3)
             focus.publish_focus()
-            self.assertEqual(focus.read_focus(), {'state': 'off', 'image': None})
+            self.assertEqual(focus.read_focus()['state'], 'off')
+            self.assertIsNone(focus.read_focus()['image'])
             self.assertTrue(icon.exists())
             self.assertNotIn('shortcuts', repr(run.call_args_list))
 
@@ -115,46 +117,73 @@ class Plugins(unittest.TestCase):
                 image = folder / 'normalized.png'
                 image.write_bytes(png)
                 return image
-            with patch.object(focus, 'render_image', side_effect=normalize):
+            with patch.object(focus, 'render_image', side_effect=normalize), patch.object(focus, 'render_badge', return_value=None):
                 focus.publish_image_bytes(png)
             self.assertFalse(sources[0].exists())
-            self.assertEqual(focus.read_focus(), {'state': 'on', 'image': folder / 'normalized.png'})
+            self.assertEqual(focus.read_focus()['image'], folder / 'normalized.png')
             self.assertEqual(run.call_args.args[0], ['sketchybar', '--trigger', 'focus_changed'])
             focus.publish_image_bytes(b'')
             self.assertEqual(focus.read_focus()['state'], 'unavailable')
             saved = json.loads((folder / 'state.json').read_text())
             self.assertEqual(saved['error'], 'The Focus automation did not provide PNG data.')
 
+    def test_focus_status_survives_a_failed_or_late_icon(self):
+        with tempfile.TemporaryDirectory() as temporary, patch.object(focus, 'cache_folder', return_value=Path(temporary)), patch.object(focus.subprocess, 'run') as run:
+            revision = focus.start_focus('Work')
+            self.assertEqual(focus.read_focus()['mode'], 'Work')
+            run.reset_mock()
+            focus.main()
+            self.assertEqual(run.call_count, 1)
+            self.assertIn('drawing=on', run.call_args.args[0])
+            self.assertIn('icon=☾', run.call_args.args[0])
+
+            envelope = revision.encode() + b'\n' + base64.b64encode(focus.PNG_HEADER + b'fixture')
+            with patch.object(focus, 'render_image', return_value=None):
+                focus.complete_from_stdin(envelope)
+            self.assertEqual(focus.read_focus()['state'], 'on')
+            self.assertIsNone(focus.read_focus()['image'])
+
+            def finish_after_focus_turns_off(raw):
+                focus.publish_focus()
+                image = Path(temporary) / 'late.png'
+                image.write_bytes(raw.read_bytes())
+                return image
+
+            with patch.object(focus, 'render_image', side_effect=finish_after_focus_turns_off):
+                focus.complete_from_stdin(envelope)
+            self.assertEqual(focus.read_focus()['state'], 'off')
+            self.assertIsNone(focus.read_focus()['image'])
+
     def test_focus_state_survives_stopped_bar_and_restores_without_querying_macOS(self):
         with tempfile.TemporaryDirectory() as temporary, patch.object(focus, 'cache_folder', return_value=Path(temporary)):
             with patch.object(focus.subprocess, 'run', side_effect=OSError('bar stopped')):
                 focus.publish_focus()
-            self.assertEqual(focus.read_focus(), {'state': 'off', 'image': None})
+            self.assertEqual(focus.read_focus(), {'state': 'off', 'image': None, 'revision': None, 'mode': None})
             with patch.object(focus.subprocess, 'run') as run:
                 focus.main()
                 self.assertEqual(run.call_args.args[0], ['sketchybar', '--set', 'focus', 'drawing=off', 'label.drawing=off', 'popup.drawing=off', 'icon=?', 'icon.drawing=on', 'background.drawing=off', 'background.image.drawing=off'])
 
     def test_focus_rendering_preserves_unknown_state(self):
         for state, expected in [('off', 'drawing=off'), ('on', 'background.image=/fixture/logo.png'), ('unavailable', 'drawing=off')]:
-            with patch.object(focus, 'read_focus', return_value={'state': state, 'image': Path('/fixture/logo.png') if state == 'on' else None}), patch.object(focus, 'render_symbol', return_value=Path('/fixture/logo.png')) as render, patch.object(focus.subprocess, 'run') as run:
+            with tempfile.TemporaryDirectory() as temporary, patch.object(focus, 'cache_folder', return_value=Path(temporary)), patch.object(focus, 'read_focus', return_value={'state': state, 'image': Path('/fixture/logo.png') if state == 'on' else None}), patch.object(focus, 'render_symbol', return_value=Path('/fixture/logo.png')) as render, patch.object(focus.subprocess, 'run') as run:
                 focus.main()
                 self.assertIn(expected, run.call_args.args[0])
                 self.assertIn('label.drawing=off', run.call_args.args[0])
                 self.assertNotIn('label=Work', run.call_args.args[0])
                 render.assert_not_called()
 
-    def test_missing_symbol_never_becomes_a_different_focus_logo(self):
+    def test_missing_symbol_shows_a_generic_focus_logo(self):
         arguments = focus.display_arguments({'state': 'on'}, None)
-        self.assertIn('icon=?', arguments)
+        self.assertIn('icon=☾', arguments)
         self.assertIn('background.image.drawing=off', arguments)
         self.assertNotIn('label=Custom Focus', arguments)
-        self.assertIn('drawing=off', arguments)
-        self.assertIn('popup.drawing=off', arguments)
+        self.assertIn('drawing=on', arguments)
+        self.assertNotIn('popup.drawing=off', arguments)
 
     def test_focus_reader_never_uses_a_popup_row_name_from_the_environment(self):
         for state in ('on', 'off', 'unavailable'):
             image = Path('/fixture/logo.png') if state == 'on' else None
-            with patch.dict('os.environ', {'NAME': 'focus.mode.work'}), patch.object(focus, 'read_focus', return_value={'state': state, 'image': image}), patch.object(focus, 'native_image', return_value=image), patch.object(focus.subprocess, 'run') as run:
+            with tempfile.TemporaryDirectory() as temporary, patch.object(focus, 'cache_folder', return_value=Path(temporary)), patch.dict('os.environ', {'NAME': 'focus.mode.work'}), patch.object(focus, 'read_focus', return_value={'state': state, 'image': image}), patch.object(focus, 'native_image', return_value=image), patch.object(focus.subprocess, 'run') as run:
                 focus.main()
                 self.assertEqual(run.call_args.args[0][1:3], ['--set', 'focus'])
 
@@ -212,13 +241,14 @@ class Plugins(unittest.TestCase):
 
     def test_focus_picker_never_opens_when_off_or_unavailable(self):
         for state in ('off', 'unavailable'):
-            with patch.object(focus, 'read_focus', return_value={'state': state, 'image': None}), patch.object(focus_menu, 'close') as close, patch.object(focus_menu, 'refresh') as refresh:
+            with tempfile.TemporaryDirectory() as temporary, patch.object(focus, 'cache_folder', return_value=Path(temporary)), patch.object(focus, 'read_focus', return_value={'state': state, 'image': None}), patch.object(focus_menu, 'close') as close, patch.object(focus_menu, 'refresh') as refresh:
                 focus_menu.toggle()
                 close.assert_called_once()
                 refresh.assert_not_called()
-        with patch.object(focus, 'read_focus', return_value={'state': 'on', 'image': Path('/valid.png')}), patch.object(focus_menu, 'refresh') as refresh, patch.object(focus_menu, 'bar') as bar:
+        with tempfile.TemporaryDirectory() as temporary, patch.object(focus, 'cache_folder', return_value=Path(temporary)), patch.object(focus, 'read_focus', return_value={'state': 'on', 'image': None, 'mode': 'Work'}), patch.object(focus_menu, 'badge', return_value=None), patch.object(focus_menu, 'bar', return_value={'items': []}) as bar:
             focus_menu.toggle()
-            refresh.assert_called_once()
+            self.assertIn('label=work', bar.call_args_list[-2].args)
+            self.assertIn('icon=✓', bar.call_args_list[-2].args)
             self.assertIn('popup.drawing=toggle', bar.call_args.args)
             self.assertEqual(bar.call_args.args.count('background.drawing=off'), 5)
 
@@ -271,7 +301,7 @@ class Plugins(unittest.TestCase):
                 self.assertEqual(focus.native_image(image), native)
                 image.write_bytes(b'another-custom-focus-image')
                 self.assertEqual(focus.native_image(image), image)
-                render.assert_called_once_with('moon.fill')
+                render.assert_called_once_with('moon.fill', cached_only=False)
 
     def test_focus_native_render_failure_preserves_the_supplied_icon(self):
         with tempfile.TemporaryDirectory() as temporary:

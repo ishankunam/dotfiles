@@ -68,23 +68,31 @@ Create or edit **SketchyBar Focus** with the following actions:
 
 1. Add **Get Current Focus**.
 2. Add **If Current Focus has any value**.
-3. Inside the If branch, add **Convert Image**. Select **Current Focus**, then its **Icon** property, and choose **PNG** as the format.
-4. Add **Run Shell Script** after conversion. Use **Converted Image** as input, **to stdin**, and leave **Run as Administrator** off.
+3. Inside the If branch, add **Run Shell Script**. Pass **Current Focus** as text **to stdin** and leave **Run as Administrator** off. This action outputs the update identifier.
 
 ```sh
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
-python3 "$HOME/.config/sketchybar/plugins/focus.py" --stdin
+python3 "$HOME/.config/sketchybar/plugins/focus.py" --start
 ```
 
-5. Inside **Otherwise**, add **Run Shell Script** with no input and **Run as Administrator** off:
+4. Add **Convert Image**. Select the original **Current Focus** result, then its **Icon** property. Choose **PNG** as the format.
+5. Add **Base64 Encode** with **Converted Image** as input. Add a **Text** action with the first **Shell Script Result** on line 1 and **Base64 Encoded** on line 2.
+6. Add **Run Shell Script**. Pass **Text** **to stdin** and leave **Run as Administrator** off.
+
+```sh
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+python3 "$HOME/.config/sketchybar/plugins/focus.py" --complete
+```
+
+7. Inside **Otherwise**, add **Run Shell Script** with no input and **Run as Administrator** off:
 
 ```sh
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 python3 "$HOME/.config/sketchybar/plugins/focus.py" --off
 ```
 
-6. End the If block. Do not add **Stop and Output**, **Show Result**, or a notification action.
-7. Add a Focus automation trigger for each mode. Choose **Is Turned On or Off**, enable **Automation**, and disable **Notify**.
+8. End the If block. Do not add **Stop and Output**, **Show Result**, or a notification action.
+9. Add a Focus automation trigger for each mode. Choose **Is Turned On or Off**, enable **Automation**, and disable **Notify**.
 
 The installed editor supports multiple triggers on this one shortcut, joined by **or**.
 The current modes are **Do Not Disturb**, **silence**, **in class**, **work**, and **sleep**.
@@ -92,25 +100,23 @@ Add another trigger when adding a new Focus mode.
 Apple documents [Mac automations](https://support.apple.com/guide/shortcuts-mac/apdfbdbd7123/mac).
 SketchyBar documents [custom events](https://felixkratz.github.io/SketchyBar/config/events).
 
-The publisher saves the icon and state before sending `sketchybar --trigger focus_changed`.
-It receives PNG bytes through standard input. It does not assume image arguments are file paths.
-It emits no shell output. If the bar is stopped, the saved state remains available for its next startup.
-A successful off branch clears the active image reference. Old cached icons cannot become the current state.
-Missing or invalid state and invalid PNG input hide the Focus item and close its picker.
-This does not claim that Focus is off. The publisher retains the unavailable state for diagnosis.
-An unavailable publication includes a short error reason in `state.json` for diagnosis.
+The first script saves the active mode, then sends `focus_changed` so the bar can show a moon and a text picker immediately.
+The second script adds graphics if its update identifier still matches the current state.
+Turning Focus off clears the active image reference and invalidates any work in progress.
+Missing graphics show the moon and text picker. Missing or invalid Focus state hides the item.
+The original `--stdin` interface still accepts PNG bytes and shows the fallback once those bytes arrive.
+If the bar is stopped, the saved state remains available for its next startup.
 The state survives bar restarts. Deleting the cache requires running the shortcut again to initialize it.
 Startup and wake refresh the saved state without executing a shortcut.
 If macOS misses an automation, the bar retains the last published state until another trigger or manual shortcut run.
 The shortcut reads the current Focus on both transitions, so an old mode's off event can show the newly enabled mode.
 The AppKit renderer crops transparent padding, preserves the symbol shape, and tints it white in a cached 36×36 PNG.
 It uses the installed Swift toolchain and standard AppKit. It creates no window or native settings.
-It displays the logo to the left of the time and hides the item when Focus is off.
+The bar uses cached graphics without starting Swift when it draws the logo to the left of the time.
 Five verified glyph images use native Apple symbols: `moon.fill` for Do Not Disturb,
 `building.2.fill` for in class, `curlybraces` for silence, `sunset.fill` for sleep,
 and `books.vertical.fill` for work.
-The reader recognizes exact PNG content fingerprints, then renders the matching SF Symbol.
-This keeps the existing Shortcuts automation unchanged and does not infer the active mode from its name.
+The renderer recognizes exact PNG content fingerprints and prepares the matching SF Symbol.
 Unknown images, changed image versions, and failed native renders retain the supplied bitmap.
 New glyph versions need explicit registration to use native rendering.
 The reader never sets Focus, writes the Focus database, or changes macOS privacy permissions.
@@ -119,10 +125,10 @@ Battery and volume items are absent. The clock uses `h:mm AM/PM` without a date.
 ## Focus quick switch
 
 Click the active Focus icon to open its native SketchyBar popup.
-The icon and picker remain hidden when Focus is off or no valid icon is available.
+The icon and picker remain hidden when Focus is off.
 Enable a Focus through macOS to make the picker available again.
 The five rows are **do not disturb**, **silence**, **in class**, **work**, and **sleep**.
-All labels are lowercase. The selected mode has a colored circular icon badge and no row background.
+All labels are lowercase. The selected mode has a colored badge when ready and a check mark while it renders.
 Hovering a row uses the workspace highlight's purple (`0x29bd93f9`), purple text, and 5-point corners.
 The row background returns to transparent when the pointer leaves.
 Clicking a row closes the picker. Clicking the bar icon again toggles the picker.
@@ -147,8 +153,8 @@ Normal state changes continue to arrive through the existing automations. No pol
 
 `focus_badge.swift` renders native symbols into 48×48 transparent PNGs displayed at 24 points.
 The renderer caches both the inactive and selected badge for each mode.
-Only exact registered glyph fingerprints identify the selected mode. Unknown Focus icons remain visible in the bar without selecting a guessed row.
-Add new modes explicitly in `focus_menu.py`, register their verified glyphs, and install the corresponding toggle shortcut.
+The reported mode name identifies the selected row. Legacy publications use exact registered glyph fingerprints.
+Add new modes in `focus.py`, register their verified glyphs, and install the corresponding toggle shortcut.
 Apple documents the [Shortcuts command-line interface](https://support.apple.com/guide/shortcuts-mac/apd455c82f02/mac).
 SketchyBar documents [native popups](https://felixkratz.github.io/SketchyBar/config/popups) and [mouse events](https://felixkratz.github.io/SketchyBar/config/events).
 
