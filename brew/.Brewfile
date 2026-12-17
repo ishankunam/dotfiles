@@ -6,12 +6,14 @@ tap "nikitabobko/tap", trusted: true
 brew "node"
 # Browser automation CLI for AI agents
 brew "agent-browser"
-# Toolchain of the web: formatter and linter for JavaScript and TypeScript
+# Toolchain of the web
 brew "biome"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew "bun"
+# Versatile and fast Unicode/ASCII/ANSI graphics renderer
+brew "chafa"
 # General-purpose scripting language
 brew "php"
 # Dependency Manager for PHP
@@ -66,7 +68,7 @@ brew "vercel"
 brew "wget"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
-# The AI coding agent built for the terminal.
+# OpenCode V2 - the AI coding agent for the terminal
 brew "anomalyco/tap/opencode-v2", trusted: true
 # Custom macOS statusbar with shell plugin, interaction and graph support
 brew "felixkratz/formulae/sketchybar"
@@ -80,10 +82,16 @@ cask "anki"
 cask "betterdisplay"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
+# Monospaced pixel typeface inspired by early computer interfaces
 cask "font-departure-mono"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Client for the Google Drive storage service
+cask "google-drive"
+# Extensible coding agent for the terminal
+cask "grok-build"
 # Chromium-based web browser
 cask "helium-browser"
 # Local voice dictation
@@ -92,8 +100,6 @@ cask "anomalyco/tap/hex", trusted: true
 cask "iina"
 # Native instant workspace switching
 cask "jurplel/tap/instant-space-switcher"
-# Tool to control external monitor brightness & volume
-cask "monitorcontrol"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 vscode "adpyke.codesnap"
@@ -116,4 +122,5 @@ vscode "pkief.material-icon-theme"
 vscode "tamasfe.even-better-toml"
 vscode "vadimcn.vscode-lldb"
 vscode "violetbp.lc2k"
+uv "ty"
 npm "agent-desktop"
