@@ -56,8 +56,6 @@ brew "ruby"
 brew "ruff"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
-# Terminal multiplexer
-brew "tmux"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Extremely fast Python package installer and resolver, written in Rust
@@ -86,8 +84,6 @@ cask "codex"
 cask "font-departure-mono"
 # Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # Client for the Google Drive storage service
 cask "google-drive"
 # Extensible coding agent for the terminal
@@ -102,25 +98,5 @@ cask "iina"
 cask "jurplel/tap/instant-space-switcher"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-vscode "adpyke.codesnap"
-vscode "biomejs.biome"
-vscode "charliermarsh.ruff"
-vscode "dracula-theme.theme-dracula"
-vscode "esbenp.prettier-vscode"
-vscode "james-yu.latex-workshop"
-vscode "jasew.anki"
-vscode "ms-python.debugpy"
-vscode "ms-python.python"
-vscode "ms-python.vscode-pylance"
-vscode "ms-python.vscode-python-envs"
-vscode "ms-vscode-remote.remote-ssh"
-vscode "ms-vscode-remote.remote-ssh-edit"
-vscode "ms-vscode.cpptools"
-vscode "ms-vscode.remote-explorer"
-vscode "mshr-h.veriloghdl"
-vscode "pkief.material-icon-theme"
-vscode "tamasfe.even-better-toml"
-vscode "vadimcn.vscode-lldb"
-vscode "violetbp.lc2k"
 uv "ty"
 npm "agent-desktop"

@@ -1,0 +1,101 @@
+{
+  "layer" : {
+    "bindings" : [
+      {
+        "action" : "client.sidebar.toggle",
+        "keys" : [
+          "shift+cmd+h"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "client.sidebar.activity.toggle",
+        "keys" : [
+          "shift+cmd+l"
+        ],
+        "source" : "settings"
+      },
+      {
+        "action" : "client.quick_terminal.toggle",
+        "keys" : [
+          "ctrl+`"
+        ],
+        "source" : "settings"
+      }
+    ],
+    "name" : "settings",
+    "removals" : [
+      {
+        "action" : "client.window.fullscreen.toggle",
+        "keys" : [
+          "ctrl+cmd+f"
+        ]
+      },
+      {
+        "action" : "client.tab.new",
+        "keys" : [
+          "`",
+          "c"
+        ]
+      },
+      {
+        "action" : "pane.split.right",
+        "keys" : [
+          "cmd+d"
+        ]
+      },
+      {
+        "action" : "pane.split.down",
+        "keys" : [
+          "shift+cmd+d"
+        ]
+      },
+      {
+        "action" : "client.sidebar.toggle",
+        "keys" : [
+          "cmd+\/"
+        ]
+      },
+      {
+        "action" : "client.sidebar.activity.toggle",
+        "keys" : [
+          "cmd+."
+        ]
+      },
+      {
+        "action" : "pane.split.left",
+        "keys" : [
+          "shift+cmd+left"
+        ]
+      },
+      {
+        "action" : "pane.split.right",
+        "keys" : [
+          "shift+cmd+right"
+        ]
+      },
+      {
+        "action" : "pane.split.up",
+        "keys" : [
+          "shift+cmd+up"
+        ]
+      },
+      {
+        "action" : "pane.split.down",
+        "keys" : [
+          "shift+cmd+down"
+        ]
+      },
+      {
+        "action" : "pane.split.auto",
+        "keys" : [
+          "cmd+enter"
+        ]
+      }
+    ]
+  },
+  "migrations" : [
+    "bracket-characters"
+  ],
+  "version" : 1
+}
