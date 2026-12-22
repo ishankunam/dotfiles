@@ -67,7 +67,7 @@ tmp/
 *.stowbak
 
 # tmux
-tmux/.tmux/plugins/
+archive/tmux/.tmux/plugins/
 
 # obsidian
 obsidian/.obsidian/plugins/
