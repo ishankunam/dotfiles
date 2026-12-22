@@ -1,0 +1,171 @@
+/* Obsifetch 1.3.2. Keep all changes inside the plugin's dialog. */
+.modal:has(.obsifetch-modal) {
+  width: min(560px, 96vw);
+  height: min(392px, 95vh);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: #262626;
+  display: grid;
+  place-items: center;
+}
+
+.modal:has(.obsifetch-modal) .modal-close-button,
+.obsifetch-modal .obsifetch-title {
+  display: none;
+}
+
+.modal-content.obsifetch-modal {
+  --plum: #683759;
+  --indigo: #232644;
+  --pink: #d493b9;
+  --blue: #929fde;
+  --paper: #e8e5eb;
+  background: #262626;
+  font: 500 clamp(10px, min(2.38vw, 3.4vh), 13.33px) / 1.4 "IBM Plex Mono", monospace;
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+}
+
+.obsifetch-modal .obsifetch-container {
+  gap: 2.6em;
+  margin: auto;
+}
+
+.obsifetch-modal .info-section {
+  padding: 0;
+}
+
+.obsifetch-modal pre,
+.obsifetch-modal .vault-header,
+.obsifetch-modal .info-section pre :is(.stat-label, .stat-value) {
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.obsifetch-modal .logo-section pre {
+  font-size: 1.31em;
+  line-height: 1.27;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  background: linear-gradient(116deg, var(--pink) 15%, #ab6791 32%, #84496f 46%,
+    color-mix(in srgb, #373d6b 35%, #59649c) 56%, #59649c 67%, var(--blue) 85%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* The plugin renders username@vault as a single text node. */
+.obsifetch-modal .vault-header {
+  width: fit-content;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--pink) 60%, var(--blue) 70%);
+  background-clip: text;
+  color: transparent;
+}
+
+.obsifetch-modal .vault-separator {
+  width: 16ch;
+  height: 0.2em;
+  margin: 0.26em 0;
+  border: 0;
+  background: linear-gradient(90deg, var(--plum) 50%, #373d6b 50%);
+}
+
+.obsifetch-modal .info-section pre > div {
+  display: flex;
+  align-items: center;
+  line-height: 1.68;
+  --label: var(--pink);
+  --icon: #f1cde0;
+}
+
+/* Six vault rows, two plugin rows, then three system rows. */
+.obsifetch-modal .info-section pre > div:nth-child(n+7) {
+  --label: var(--blue);
+  --icon: #cfd6f6;
+}
+
+.obsifetch-modal .info-section pre > div:is(:nth-child(7), :nth-child(9)) {
+  margin-top: 1.13em;
+}
+
+.obsifetch-modal .info-section pre .stat-label {
+  display: flex;
+  align-items: center;
+  flex: 0 0 14em;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.obsifetch-modal .info-section pre .stat-value {
+  color: var(--paper);
+}
+
+.obsifetch-modal .stat-label::before {
+  content: "";
+  flex: 0 0 1em;
+  height: 1em;
+  margin-right: 0.54em;
+  background: var(--icon);
+  mask: var(--glyph) center / contain no-repeat;
+}
+
+.obsifetch-modal .info-section pre .color-squares {
+  display: block;
+  width: 10.9em;
+  height: 1.94em;
+  margin-top: 0.84em;
+  background:
+    linear-gradient(90deg, var(--plum) 20%, #84496f 0 40%, #ab6791 0 60%, var(--pink) 0 80%, #f1cde0 0) top / 100% 50% no-repeat,
+    linear-gradient(90deg, var(--indigo) 20%, #373d6b 0 40%, #59649c 0 60%, var(--blue) 0 80%, #cfd6f6 0) bottom / 100% 50% no-repeat;
+}
+
+.obsifetch-modal .color-squares > span,
+.obsifetch-modal .color-squares::before,
+.obsifetch-modal .color-squares::after {
+  display: none;
+}
+
+@media (max-width: 510px) {
+  .obsifetch-modal .logo-section { display: none; }
+  .obsifetch-modal .info-section { padding: 1em; }
+}
+
+/* Row icons follow the plugin's display order. */
+.obsifetch-modal pre > div:nth-child(1) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2 22 12 12 22 2 12Z M12 2 8 12 12 22 16 12Z' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(2) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 6H9L11 8H22V20H2Z' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(3) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 2H14L19 7V22H5Z M14 2V8H19 M8 12H16 M8 16H14' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(4) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 11 12 20Q7 24 3 19Q0 15 4 11L13 2Q17 -1 20 3Q22 6 19 9L10 18Q7 20 6 16L15 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(5) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 3A9 9 0 1 0 12.01 3M12 8V13M12 16V17' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(6) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 15 15 9 M10 7 14 3Q21 0 21 8L17 12 M14 17 10 21Q3 24 3 16L7 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(7) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(8) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M8 3V8 M16 3V8 M5 8H19V11Q19 17 12 17Q5 17 5 11Z M12 17V22' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(9) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2A10 10 0 1 0 12 22Q16 22 14 17Q13 14 18 14Q23 14 21 8Q19 2 12 2 M7 10V11 M11 6V7 M16 7V8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(10) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.obsifetch-modal pre > div:nth-child(11) {
+  --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2 4H22V17H2Z M12 17V21 M7 21H17' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
