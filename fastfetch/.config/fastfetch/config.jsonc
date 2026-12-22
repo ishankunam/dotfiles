@@ -1,0 +1,26 @@
+{
+ "logo":{"source":"macOS","padding":{"top":3,"right":3}},
+ "display":{"separator":"  ","key":{"width":15},"color":{"keys":"38;2;189;147;249","title":"38;2;255;121;198"}},
+ "modules":[
+ "title","separator",
+ {"type":"os","key":"  OS","format":"{name} {codename} {version}"},
+ {"type":"host","key":"  Host","format":"{name}"},
+ {"type":"kernel","key":"  Kernel"},
+ {"type":"uptime","key":"  Uptime","format":"{days} days, {hours} hours"},
+ {"type":"packages","key":"  Packages","format":"{brew} (brew), {brew-cask} (cask)"},
+ "break",
+ {"type":"custom","key":"  WM","keyColor":"38;2;139;233;253","format":"AeroSpace"},
+ {"type":"custom","key":"  Bar","keyColor":"38;2;139;233;253","format":"SketchyBar"},
+ {"type":"custom","key":"  Terminal","keyColor":"38;2;139;233;253","format":"Rex"},
+ {"type":"shell","key":"  Shell","keyColor":"38;2;139;233;253","format":"{pretty-name} {version}"},
+ {"type":"custom","key":"  Editor","keyColor":"38;2;139;233;253","format":"Neovim"},
+ {"type":"custom","key":"  Browser","keyColor":"38;2;139;233;253","format":"Helium"},
+ {"type":"custom","key":"  Notes","keyColor":"38;2;139;233;253","format":"Obsidian"},
+ "break",
+ {"type":"cpu","key":"  CPU","keyColor":"38;2;255;121;198","format":"{name} ({cores-physical} cores)"},
+ {"type":"gpu","key":"  GPU","keyColor":"38;2;255;121;198","format":"{name} ({core-count} cores)"},
+ {"type":"memory","key":"  Memory","keyColor":"38;2;255;121;198","format":"{total}"},
+ {"type":"display","key":"  Display","keyColor":"38;2;255;121;198","format":"{width} × {height} @ {refresh-rate} Hz"},
+ "break","colors"
+ ]
+}
