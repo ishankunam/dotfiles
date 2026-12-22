@@ -27,6 +27,12 @@ defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 # Screenshots
 defaults write com.apple.screencapture location -string "${HOME}/Documents"
 
+# Menu bar (SketchyBar replaces it)
+defaults write NSGlobalDomain _HIHideMenuBar -bool true
+
+# Keyboard (hold a key to repeat it)
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+
 # Appearance
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 
