@@ -71,6 +71,21 @@
         "type": "remote",
         "url": "https://mcp.parallel.ai/mcp?login",
       },
+      "browse": {
+        "type": "local",
+        "command": [
+          "browse",
+          "mcp"
+        ],
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      },
+      "granola": {
+        "type": "remote",
+        "url": "https://mcp.granola.ai/mcp"
+      },
     },
   },
 }
