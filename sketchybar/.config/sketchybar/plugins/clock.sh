@@ -14,5 +14,11 @@ case "$SENDER" in
     ;;
 esac
 
-"${BAR_NAME:-sketchybar}" --set "$NAME" label="$(LC_TIME=C date '+%I:%M %p' | sed 's/^0//')"
-
+# Draw the time, then schedule the next run for the next minute boundary.
+# The timer fires once a minute instead of polling, so the label changes within
+# about a second of the real minute. The system_woke event and any mouse event
+# also land here and re-align the timer, so a sleep cannot leave it out of phase.
+# One date call supplies the label and the delay, so the two always match.
+set -- $(LC_TIME=C date '+%-I:%M %p %S')
+seconds=${3#0}
+"${BAR_NAME:-sketchybar}" --set "$NAME" label="$1 $2" update_freq=$((60 - ${seconds:-0}))
