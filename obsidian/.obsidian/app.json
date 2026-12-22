@@ -18,5 +18,7 @@
   },
   "showLineNumber": false,
   "readableLineLength": true,
-  "vimMode": true
+  "vimMode": true,
+  "mobilePullAction": "omnisearch:show-modal",
+  "alwaysUpdateLinks": true
 }

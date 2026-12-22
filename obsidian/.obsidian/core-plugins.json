@@ -6,7 +6,7 @@
   "backlink": true,
   "canvas": true,
   "outgoing-link": true,
-  "tag-pane": true,
+  "tag-pane": false,
   "footnotes": false,
   "properties": false,
   "page-preview": true,
@@ -16,7 +16,7 @@
   "command-palette": true,
   "slash-command": false,
   "editor-status": false,
-  "bookmarks": true,
+  "bookmarks": false,
   "markdown-importer": false,
   "zk-prefixer": false,
   "random-note": false,
@@ -29,5 +29,5 @@
   "publish": false,
   "sync": false,
   "bases": true,
-  "webviewer": false
+  "webviewer": true
 }
