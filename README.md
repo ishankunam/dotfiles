@@ -1,6 +1,6 @@
 # dotfiles
 
-My personal macOS setup. I keep these files as a reference for the next time I set up a Mac.
+My personal macOS setup.
 
 ![Rex running Fastfetch on the left, with the Obsidian graph above Helium on the right. SketchyBar spans the top of the desktop.](assets/layout.png)
 
