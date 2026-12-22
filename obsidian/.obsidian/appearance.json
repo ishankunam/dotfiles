@@ -1,5 +1,18 @@
 {
   "accentColor": "#683759",
   "cssTheme": "Baseline",
+  "enabledCssSnippets": [
+    "autumn-color",
+    "callout",
+    "christmas",
+    "fira-code",
+    "home-color",
+    "spring-break-color",
+    "summer-color",
+    "thanksgiving-break-color",
+    "winter-break-color",
+    "winter-color",
+    "july4th"
+  ],
   "showRibbon": false
 }

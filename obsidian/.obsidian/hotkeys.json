@@ -39,7 +39,8 @@
   "editor:focus-left": [
     {
       "modifiers": [
-        "Ctrl"
+        "Ctrl",
+        "Shift"
       ],
       "key": "H"
     }
@@ -47,7 +48,8 @@
   "editor:focus-right": [
     {
       "modifiers": [
-        "Ctrl"
+        "Ctrl",
+        "Shift"
       ],
       "key": "L"
     }
