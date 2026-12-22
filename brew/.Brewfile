@@ -84,8 +84,6 @@ cask "codex"
 cask "font-departure-mono"
 # Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # Client for the Google Drive storage service
 cask "google-drive"
 # Extensible coding agent for the terminal
