@@ -1,9 +1,16 @@
 [user]
 	name = Ishan Kunam
 	email = 148154907+ishankunam@users.noreply.github.com
+	signingkey = ~/.ssh/id_ed25519_personal.pub
 [url "git@github.com:"]
 	insteadOf = https://github.com/
 [init]
 	defaultBranch = master
 [log]
 	date = format:%a %b %e %Y, %I:%M:%S %p
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
