@@ -73,6 +73,7 @@ archive/tmux/.tmux/plugins/
 obsidian/.obsidian/plugins/
 obsidian/.obsidian/snippets/*
 !obsidian/.obsidian/snippets/obsifetch.css
+!obsidian/.obsidian/snippets/checkbox-night.css
 obsidian/.obsidian/themes/Cupertino/
 obsidian/.obsidian/themes/Minimal/
 obsidian/.obsidian/themes/*/theme.css
