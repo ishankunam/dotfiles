@@ -231,11 +231,20 @@ def display_arguments(focus, image):
     return arguments
 
 
+def display_image(focus):
+    """Prefer the cached glyph of the named mode, so an update never shows the moon first."""
+    symbol = next((glyph for key, _, glyph, _ in MODES if key == active_mode(focus)), None)
+    image = render_symbol(symbol, cached_only=True) if symbol else None
+    if image or not focus['image']:
+        return image
+    return native_image(focus['image'], cached_only=True)
+
+
 def main(name='focus'):
     # A popup click's inherited NAME must never redirect bar state to a mode row.
     with state_lock():
         focus = read_focus()
-        image = native_image(focus['image'], cached_only=True) if focus['image'] else None
+        image = display_image(focus)
         subprocess.run([os.environ.get('BAR_NAME', 'sketchybar'), '--set', name,
                         *display_arguments(focus, image)], check=True, timeout=3)
 
